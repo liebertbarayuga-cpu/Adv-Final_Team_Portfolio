@@ -13,13 +13,24 @@ export default function Contact() {
     name: "",
     email: "",
     service: services[0]?.title ?? "UI/UX & Web Design",
+    customService: "",
     details: "",
   });
   const [submitted, setSubmitted] = useState(false);
 
+  const isOtherService = form.service === "Others";
+  const resolvedService = isOtherService
+    ? form.customService.trim() || "Custom Service"
+    : form.service;
+
   const updateField = (field) => (e) => {
+    const value = e.target.value;
     setSubmitted(false);
-    setForm((prev) => ({ ...prev, [field]: e.target.value }));
+    setForm((prev) => ({
+      ...prev,
+      [field]: value,
+      ...(field === "service" && value !== "Others" ? { customService: "" } : {}),
+    }));
   };
 
   const handleSubmit = (e) => {
@@ -84,6 +95,7 @@ export default function Contact() {
                       {svc.title}
                     </option>
                   ))}
+                  <option value="Others">Others (Specify)</option>
                 </select>
                 <svg
                   className="contact-select-chevron"
@@ -99,6 +111,21 @@ export default function Contact() {
                 </svg>
               </div>
             </div>
+
+            {isOtherService && (
+              <div className="contact-field contact-custom-field">
+                <label htmlFor="contact-custom-service">SPECIFY SERVICE NEEDED</label>
+                <input
+                  id="contact-custom-service"
+                  name="customService"
+                  type="text"
+                  required
+                  placeholder="e.g. Motion Graphics, Video Editing, Consulting..."
+                  value={form.customService}
+                  onChange={updateField("customService")}
+                />
+              </div>
+            )}
 
             <div className="contact-field">
               <label htmlFor="contact-details">PROJECT DETAILS</label>
@@ -122,7 +149,7 @@ export default function Contact() {
             {submitted && (
               <p className="contact-status" role="status">
                 Thanks{form.name ? `, ${form.name}` : ""}! Your inquiry for{" "}
-                <strong>{form.service}</strong> has been prepared — we&apos;ll get back to you
+                <strong>{resolvedService}</strong> has been prepared — we&apos;ll get back to you
                 within 24 hours, or email us directly at{" "}
                 <a href={`mailto:${site.email}`}>{site.email}</a>.
               </p>
