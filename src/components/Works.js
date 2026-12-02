@@ -38,6 +38,7 @@ export default function Works() {
             {workCategories.map((category) => (
               <button
                 key={category}
+                suppressHydrationWarning
                 type="button"
                 role="tab"
                 aria-selected={activeCategory === category}
@@ -50,13 +51,12 @@ export default function Works() {
           </div>
         </div>
 
-        <ul className="works-grid">
+        <ul className="works-grid" data-reveal>
           {filteredWorks.map((work, index) => (
             <li
-              key={work.id}
+              key={`${activeCategory}-${work.id}`}
               className="work-card"
-              data-reveal
-              style={{ "--reveal-delay": `${index * 90}ms` }}
+              style={{ "--card-delay": `${index * 70}ms` }}
             >
               <div className="work-card-banner" style={{ background: work.gradient }}>
                 <div className="work-card-badges">
@@ -78,6 +78,7 @@ export default function Works() {
                   <span className="work-lead">
                     Lead:{" "}
                     <button
+                      suppressHydrationWarning
                       type="button"
                       className="work-lead-link"
                       onClick={() => openLeadProfile(work.leadId)}
@@ -86,6 +87,7 @@ export default function Works() {
                     </button>
                   </span>
                   <button
+                    suppressHydrationWarning
                     type="button"
                     className="work-inspect-btn"
                     onClick={() => setSelectedWork(work)}

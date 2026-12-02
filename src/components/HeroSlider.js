@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { members } from "@/data/team";
 import MemberDialog from "./MemberDialog";
+import CurtainCanvas from "./CurtainCanvas";
 
 const SLIDE_INTERVAL = 5500;
 
@@ -173,12 +174,16 @@ export default function HeroSlider() {
       onMouseDown={handleMouseDown}
       onMouseUp={handleMouseUp}
     >
+      <CurtainCanvas />
       {slide === 0 && (
-        <div className="hero-year-mark" aria-label="2026 Quatro">
-          <span>2026</span>
-          <span className="hero-year-sep" aria-hidden="true">·</span>
-          <span className="hero-year-brand">QUATRO</span>
-        </div>
+        <>
+          <div className="hero-year-mark" aria-label="2026">
+            <span>2026</span>
+          </div>
+          <div className="hero-brand-mark" aria-label="Quatro">
+            <span>QUATRO</span>
+          </div>
+        </>
       )}
 
       {/* ── Slide 0: Brand / Team Portfolio Landing (First Part) ── */}
@@ -259,6 +264,7 @@ export default function HeroSlider() {
             </p>
             <span>{member.shortBio || member.bio}</span>
             <button
+              suppressHydrationWarning
               type="button"
               className="hero-member-btn"
               onClick={() => setProfileMember(member)}
@@ -287,6 +293,7 @@ export default function HeroSlider() {
         {Array.from({ length: total }).map((_, index) => (
           <button
             key={index}
+            suppressHydrationWarning
             type="button"
             className={slide === index ? "is-active" : ""}
             onClick={() => goTo(index)}

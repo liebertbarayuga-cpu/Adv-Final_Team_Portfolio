@@ -57,6 +57,7 @@ export default function Contact() {
               <div className="contact-field">
                 <label htmlFor="contact-name">YOUR NAME</label>
                 <input
+                  suppressHydrationWarning
                   id="contact-name"
                   name="name"
                   type="text"
@@ -70,6 +71,7 @@ export default function Contact() {
               <div className="contact-field">
                 <label htmlFor="contact-email">EMAIL ADDRESS</label>
                 <input
+                  suppressHydrationWarning
                   id="contact-email"
                   name="email"
                   type="email"
@@ -85,6 +87,7 @@ export default function Contact() {
               <label htmlFor="contact-service">SERVICE NEEDED</label>
               <div className="contact-select-wrap">
                 <select
+                  suppressHydrationWarning
                   id="contact-service"
                   name="service"
                   value={form.service}
@@ -116,6 +119,7 @@ export default function Contact() {
               <div className="contact-field contact-custom-field">
                 <label htmlFor="contact-custom-service">SPECIFY SERVICE NEEDED</label>
                 <input
+                  suppressHydrationWarning
                   id="contact-custom-service"
                   name="customService"
                   type="text"
@@ -130,6 +134,7 @@ export default function Contact() {
             <div className="contact-field">
               <label htmlFor="contact-details">PROJECT DETAILS</label>
               <textarea
+                suppressHydrationWarning
                 id="contact-details"
                 name="details"
                 rows={4}
@@ -141,7 +146,7 @@ export default function Contact() {
             </div>
 
             <div className="contact-actions">
-              <button type="submit" className="contact-submit-btn">
+              <button suppressHydrationWarning type="submit" className="contact-submit-btn">
                 Send Inquiry
               </button>
             </div>

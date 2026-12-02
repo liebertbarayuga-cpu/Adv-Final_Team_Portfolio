@@ -53,6 +53,7 @@ export default function About() {
             {groupPortraits.map(({ member: m, x, y, layer }, index) => (
               <button
                 key={m.id}
+                suppressHydrationWarning
                 type="button"
                 className="about-photo"
                 onClick={() => setActiveMember(m)}
@@ -117,6 +118,7 @@ export default function About() {
                   <h3 className="about-member-name">{member.name}</h3>
                 </div>
                 <button
+                  suppressHydrationWarning
                   type="button"
                   className="about-profile-btn"
                   onClick={() => setActiveMember(member)}
